@@ -1,0 +1,26 @@
+# Only what the game needs to run
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/.dev/
+/.dev/target-trial/
+!/assets/
+/assets/*
+!/assets/arc_body.png
+!/assets/arc_cap.png
+!/assets/banana_body.png
+!/assets/banana_cap.png
+!/assets/bit09_body.png
+!/assets/bit09_cap.png
+!/assets/fv_logo.png
+!/assets/holyaxe_body.png
+!/assets/holyaxe_cap.png
+!/assets/minib_body.png
+!/assets/minib_cap.png
+!/assets/studio_tray_bg.png
+!/assets/turbo_body.png
+!/assets/turbo_cap.png
+!/assets/vault_tray_bg.png
+!/assets/zero_body.png
+!/assets/zero_cap.png
