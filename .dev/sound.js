@@ -39,27 +39,29 @@ window.__snd = (() => {
     let last = a; for (let i = a; i < d.length; i++) if (Math.abs(d[i]) > peak * 0.01) last = i;
     return { peakDb: db(peak), rmsDb: db(Math.sqrt(sum / (d.length - a))), centroid: Math.round(num / den), bands: bands.map((b) => Math.round((100 * b) / den)).join('/'), ringMs: Math.round(((last - a) / SR) * 1000), bad };
   }
+  // The first spinner with some parts swapped, the way the bench does it.
+  const make = (mods) => ({ ...F.PIECES[0], ...F.tunedPiece(F.PIECES[0], { ...F.NO_MODS, ...mods }) });
   async function bearing(service = {}, build = {}, rpm = 3000, opts = {}) {
-    const piece = F.derivePiece({ ...F.DEFAULT_BUILD, ...build });
+    const piece = make(build);
     const tune = F.deriveTune({ ...F.STOCK_SERVICE, ...service });
     return measure(await render(1.6, (e) => e.update(rpm, opts.scrape || 0, opts.brake || 0, piece, tune, opts.warp || 0)), 0.8);
   }
   async function shot(play, metal = 'ti', seconds = 1.6) { return measure(await render(seconds, null, (e) => { e.metal = F.METALS[metal]; play(e); })); }
-  return { render, measure, bearing, shot };
+  return { render, measure, bearing, shot, make };
 })();
 'sound ready';
 // Every number the sound balance is judged on, in one call.
 window.__sndReport = async () => {
-  const F = window.__fv, S = window.__snd, D = F.DEFAULT_BUILD, T = F.STOCK_SERVICE, out = {};
+  const F = window.__fv, S = window.__snd, T = F.STOCK_SERVICE, out = {};
   const f = (m) => `pk ${m.peakDb} rms ${m.rmsDb} cen ${m.centroid} [${m.bands}] ${m.ringMs}ms${m.bad ? ' BAD' : ''}`;
   for (const [n, s] of [['stock', {}], ['steelDry', { bearing: 'steel', lube: 'dry' }], ['hybDry', { lube: 'dry' }], ['cerDry', { bearing: 'ceramic', lube: 'dry' }], ['cerDryDusty', { bearing: 'ceramic', lube: 'dry', dirt: 1 }], ['thick', { lube: 'thick' }], ['steelGrease', { bearing: 'steel', lube: 'grease' }]]) {
     for (const rpm of [120, 1000, 3000, 7000]) out[`${n}@${rpm}`] = f(await S.bearing(s, {}, rpm));
   }
-  const ti = F.derivePiece(D);
-  for (const m of Object.keys(F.METALS)) { const p = F.derivePiece({ ...D, metal: m }); out['clink ' + m] = f(await S.shot((e) => e.clink(p, 600, 'obsidian', null))); }
+  const ti = S.make({});
+  for (const m of Object.keys(F.METALS)) { const p = S.make({ metal: m }); out['clink ' + m] = f(await S.shot((e) => e.clink(p, 600, 'obsidian', null))); }
   for (const s of ['silver', 'obsidian', 'glass', 'pin']) out['ti on ' + s] = f(await S.shot((e) => e.clink(ti, 600, s, null)));
   for (const [n, fn] of Object.entries({ chime: (e) => e.chime(3, false), bearingHit: (e) => e.scatter('bearing', 8), bearingDoor: (e) => e.scatter('bearing', 18), magnetHit: (e) => e.scatter('magnet', 7), magnetDoor: (e) => e.scatter('magnet', 18), lid: (e) => e.lid(), catchBall: (e) => { for (let i = 0; i < 7; i++) e.catchBall(i); }, launch: (e) => e.launchSnap(1), tension: (e) => e.tensionClick(3), tick: (e) => e.tick(), tap: (e) => e.tap('ss'), wash: (e) => e.bench('wash'), oil: (e) => e.bench('oil') })) out[n] = f(await S.shot(fn));
-  const br = F.derivePiece({ ...D, metal: 'br' }), loud = F.deriveTune({ ...T, bearing: 'ceramic', lube: 'dry', dirt: 1 });
+  const br = S.make({ metal: 'br' }), loud = F.deriveTune({ ...T, bearing: 'ceramic', lube: 'dry', dirt: 1 });
   out.worstMix = f(S.measure(await S.render(2, (e, t) => {
     e.update(6500, 1, 0, br, loud, 1);
     if (Math.round(t * 60) % 6 === 0) { e.clink(ti, 900, 'glass', null); e.scatter('magnet', 18); e.scatter('bearing', 18); e.chime(8, true); }
