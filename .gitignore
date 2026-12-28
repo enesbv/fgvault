@@ -4,6 +4,7 @@
 !/README.md
 !/index.html
 !/.dev/
+!/docs/
 /.dev/target-trial/
 !/assets/
 /assets/*
@@ -13,6 +14,7 @@
 !/assets/banana_cap.png
 !/assets/bit09_body.png
 !/assets/bit09_cap.png
+!/assets/edc/
 !/assets/fonts/
 !/assets/fv_logo.png
 !/assets/holyaxe_body.png
