@@ -1,6 +1,7 @@
 # Only what the game needs to run
 /*
 !/.gitignore
+!/.nojekyll
 !/README.md
 !/index.html
 !/.dev/
