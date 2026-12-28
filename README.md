@@ -2,6 +2,8 @@
 
 A fidget spinner game for the browser and the phone. One HTML file, no build step, no connection needed.
 
+**[Play it now](https://enesbv.github.io/fgvault/)**
+
 <p align="center">
   <img src="docs/play.webp" width="260" alt="Launching a spinner at bearings and magnets">
 </p>
