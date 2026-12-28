@@ -8,10 +8,14 @@ A fidget spinner game for the browser and the phone. One HTML file, no build ste
 
 ## Four ways to play
 
-| Vault | Blitz | Zen | Build |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/vault.webp" width="190" alt="Vault"> | <img src="docs/blitz.webp" width="190" alt="Blitz"> | <img src="docs/zen.webp" width="190" alt="Zen"> | <img src="docs/build.webp" width="190" alt="Build"> |
-| Launch the spinner at bearings and magnets. Every fifth layer is a door. | 45 seconds. Chain hits for a higher score. | Just spin, or click a pocket EDC. | Swap what is on your fidget and in it. |
+<table>
+  <tr>
+    <td width="25%" valign="top" align="center"><img src="docs/vault.webp" alt="Vault"><br><b>Vault</b><br>Launch the spinner at bearings and magnets. Every fifth layer is a door.</td>
+    <td width="25%" valign="top" align="center"><img src="docs/blitz.webp" alt="Blitz"><br><b>Blitz</b><br>45 seconds. Chain hits for a higher score.</td>
+    <td width="25%" valign="top" align="center"><img src="docs/zen.webp" alt="Zen"><br><b>Zen</b><br>Just spin, or click a pocket EDC.</td>
+    <td width="25%" valign="top" align="center"><img src="docs/build.webp" alt="Build"><br><b>Build</b><br>Swap what is on your fidget and in it.</td>
+  </tr>
+</table>
 
 ## Made for people who own a few
 
